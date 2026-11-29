@@ -71,7 +71,11 @@
       node-ip: "{{ ansible_host }}"
       flannel-iface: "{{ ansible_facts['default_ipv4']['interface'] }}"
       flannel-backend: "vxlan"
-      disable-network-policy: true
+      # Enforce NetworkPolicies (k3s's embedded kube-router controller).
+      # This was true until 2026-11-29, so every policy in homelab-gitops
+      # was silently ignored. Agents pick the setting up from the server
+      # when k3s-agent restarts.
+      disable-network-policy: false
       # MetalLB serves every LoadBalancer Service in this cluster. k3s's own
       # ServiceLB also claimed them and published hostPort on every node, and
       # the CNI puts that DNAT in the OUTPUT chain matching dst-type LOCAL.
