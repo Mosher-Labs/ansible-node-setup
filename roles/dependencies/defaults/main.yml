@@ -1,0 +1,8 @@
+---
+# Kernel limits for k3s nodes. Ubuntu's default of 128 inotify instances
+# per user is too low: on 2026-12-22 hp-elitedesk ran 49 pods, root held
+# about 149 instances, and MetalLB's frr-k8s-statuscleaner crash-looped
+# on "too many open files" when it could not watch its certificate.
+dependencies_sysctls:
+  fs.inotify.max_user_instances: 1024
+  fs.inotify.max_user_watches: 524288

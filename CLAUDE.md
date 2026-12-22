@@ -66,7 +66,7 @@ The main playbook (`playbook.yml`) runs in this order:
 1. **Setup dependencies** (all nodes)
   - System updates
   - Required packages
-  - Kernel optimizations
+  - Kernel optimizations (inotify limits, `dependencies_sysctls`)
   - Container runtime prerequisites
 
 1. **Apply log hygiene safeguards** (all nodes)
