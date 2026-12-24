@@ -30,3 +30,14 @@
     name: systemd-resolved
     enabled: true
     state: started
+
+- name: Raise kernel limits for container workloads
+  ansible.posix.sysctl:
+    name: '{{ item.key }}'
+    value: '{{ item.value }}'
+    sysctl_file: /etc/sysctl.d/90-inotify.conf
+    state: present
+    reload: true
+  loop: '{{ dependencies_sysctls | dict2items }}'
+  loop_control:
+    label: '{{ item.key }}'
